@@ -84,7 +84,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const invitationContent = document.getElementById('invitation-content');
     const clickText = document.getElementById('click-text');
     
-    // Cards are static content; only the inline RSVP form is interactive.
     const openEnvelopeCards = document.querySelectorAll('.open-envelope-content .card');
     
     // Modal elements
@@ -274,11 +273,20 @@ document.addEventListener('DOMContentLoaded', function() {
     let scrollPosition = 0;
     
     function openModal(modal) {
-        // Save current scroll position
+        if (!modal) {
+            return;
+        }
         scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
     }
+
+    document.querySelectorAll('.open-envelope-content .card-trigger').forEach(card => {
+        card.addEventListener('click', function(e) {
+            e.stopPropagation();
+            openModal(document.getElementById(this.dataset.modal));
+        });
+    });
     
     function closeModal(modal) {
         modal.classList.add('hidden');
@@ -316,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // Close modal when clicking/touching outside
-    [rsvpModal, locationModal, detailsModal, galleryModal, registryModal].filter(Boolean).forEach(modal => {
+    document.querySelectorAll('.modal').forEach(modal => {
         modal.addEventListener('click', function(e) {
             if (e.target === modal) {
                 closeModal(modal);
@@ -409,11 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add keyboard support for closing modals
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
-            [rsvpModal, locationModal, detailsModal, galleryModal].forEach(modal => {
-                if (!modal.classList.contains('hidden')) {
-                    closeModal(modal);
-                }
-            });
+            document.querySelectorAll('.modal:not(.hidden)').forEach(closeModal);
         }
     });
     

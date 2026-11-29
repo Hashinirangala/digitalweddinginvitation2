@@ -2654,11 +2654,12 @@ body,
     border-left-color: var(--theme-jasmine) !important;
 }
 
-/* Stack open-envelope cards vertically in a single sequence */
+/* Open-envelope cards in two columns */
 .open-envelope-content .cards-container {
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     align-items: stretch !important;
-    gap: 12px !important;
+    gap: 10px !important;
     padding: 16px 10px calc(20px + env(safe-area-inset-bottom)) !important;
     z-index: auto !important;
     max-height: 72% !important;
@@ -2690,12 +2691,68 @@ body,
 .open-envelope-content .cards-container .card,
 .open-envelope-content .cards-container .location-with-flower {
     width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
 }
 
 .open-envelope-content .cards-container .card {
     height: 40vh !important;
     height: calc(var(--vh, 1vh) * 40) !important;
     min-height: calc(var(--vh, 1vh) * 40) !important;
+}
+
+.open-envelope-content .cards-container .savedate-card .save-date-row {
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.open-envelope-content .cards-container .savedate-card .save-word {
+    font-size: 26px;
+}
+
+.open-envelope-content .cards-container .savedate-card .date-number {
+    font-size: 32px;
+}
+
+.open-envelope-content .cards-container .savedate-card .date-item {
+    font-size: 13px;
+}
+
+.open-envelope-content .cards-container .registry-card .venue-time,
+.open-envelope-content .cards-container .registry-card .venue-name,
+.open-envelope-content .cards-container .details-card .faq-card-item h4,
+.open-envelope-content .cards-container .details-card .faq-card-item p {
+    overflow-wrap: break-word;
+}
+
+.open-envelope-content .cards-container .registry-card .venue-name {
+    font-size: 14px;
+}
+
+.open-envelope-content .cards-container .registry-card .card-map {
+    min-height: 100px;
+}
+
+.open-envelope-content .cards-container .rsvp-card .rsvp-content {
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.open-envelope-content .cards-container .rsvp-card .kindly-text {
+    font-size: 22px;
+}
+
+.open-envelope-content .cards-container .rsvp-card .rsvp-title {
+    font-size: 36px;
+}
+
+.open-envelope-content .cards-container .rsvp-card .rsvp-card-form {
+    width: 100%;
+}
+
+.open-envelope-content .cards-container .details-card .faq-card-title {
+    font-size: 28px;
 }
 
 .open-envelope-content .cards-container .details-card {
@@ -2741,8 +2798,9 @@ body,
 
     .open-envelope-content .cards-container .rsvp-card,
     .open-envelope-content .cards-container .details-card {
-        height: auto !important;
-        min-height: calc(var(--vh, 1vh) * 50) !important;
+        height: 40vh !important;
+        height: calc(var(--vh, 1vh) * 40) !important;
+        min-height: calc(var(--vh, 1vh) * 40) !important;
     }
 
     .open-envelope-content .cards-container .rsvp-card {
@@ -2803,5 +2861,139 @@ body,
         font-size: 10px;
         line-height: 1.18;
     }
+}
+
+.open-envelope-content button.card {
+    border: none;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.open-envelope-content .cards-container .card-trigger {
+    height: 40vh !important;
+    height: calc(var(--vh, 1vh) * 40) !important;
+    min-height: calc(var(--vh, 1vh) * 40) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    cursor: pointer;
+}
+
+.open-envelope-content .card-tap {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8a6a3d;
+    margin: 8px 0 0;
+}
+
+.modal .detail-day,
+.modal .detail-note,
+.modal .venue-time,
+.modal .venue-name {
+    font-family: 'Cormorant Garamond', serif;
+    text-align: center;
+    color: #333;
+}
+
+.modal .detail-day,
+.modal .venue-time {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+}
+
+.modal .detail-date {
+    font-family: 'Italianno', cursive;
+    font-size: 42px;
+    text-align: center;
+    color: #333;
+    margin: 0 0 8px;
+}
+
+.modal .detail-note,
+.modal .venue-name {
+    margin: 0 0 12px;
+}
+
+.modal .card-map {
+    display: block;
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 8px;
+    margin: 0 0 12px;
+}
+
+.modal .map-link {
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.modal .rsvp-card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.modal .rsvp-card-form input,
+.modal .rsvp-card-form select,
+.modal .rsvp-card-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #333;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.modal .rsvp-card-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.modal .rsvp-card-form button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #8a6a3d;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.modal-content {
+    background: #fff !important;
+    color: #5c4810;
+}
+
+.faq-modal-title,
+.modal-content h2,
+.modal-content h2.modal-title-gold {
+    background: none !important;
+    color: #8d6918 !important;
+    -webkit-text-fill-color: #8d6918 !important;
+}
+
+.faq-item h3,
+.faq-item p {
+    color: #5c4810 !important;
+    -webkit-text-fill-color: #5c4810 !important;
+}
+
+.open-envelope-content .card-trigger .save-word,
+.open-envelope-content .card-trigger .faq-card-title,
+.open-envelope-content .card-trigger .rsvp-title,
+.open-envelope-content .card-trigger .kindly-text {
+    color: #8d6918;
+    -webkit-text-fill-color: #8d6918;
 }
 

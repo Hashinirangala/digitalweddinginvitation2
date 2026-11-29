@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <base href="/HasikaAndPamal/">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -57,73 +58,28 @@
                     
                     <!-- Cards Section - Overlay on video -->
                     <div class="cards-container">
-                        <div class="card savedate-card" id="savedate-card">
+                        <button type="button" class="card savedate-card card-trigger" id="savedate-card" data-modal="savedate-modal">
                             <p class="save-word">Save the Date</p>
-                            <p class="save-day">Friday</p>
-                            <div class="save-date-row">
-                                <span class="date-item">January</span>
-                                <span class="date-number">29th</span>
-                                <span class="date-item">2027</span>
-                            </div>
-                        </div>
+                            <p class="card-tap">Tap to open</p>
+                        </button>
 
-                        <div class="card registry-card" id="registry-card">
-                            <div class="venue-location card-venue-location">
-                                <p class="venue-time">Reception 9.30 AM ONWARDS</p>
-                                <p class="venue-name">Vinrich Lake Resort (Riverbank), Piliyandala</p>
-                                <iframe
-                                    class="card-map"
-                                    src="https://www.google.com/maps?q=Vinrich%20Lake%20Resort%20Riverbank%20Piliyandala&output=embed"
-                                    loading="lazy"
-                                    referrerpolicy="no-referrer-when-downgrade">
-                                </iframe>
-                                <a href="https://maps.google.com/?q=Vinrich+Lake+Resort+Riverbank+Piliyandala" target="_blank" class="map-link">
-                                    View on Google Maps
-                                </a>
-                            </div>
-                        </div>
+                        <button type="button" class="card registry-card card-trigger" id="registry-card" data-modal="venue-modal">
+                            <p class="save-word">Venue</p>
+                            <p class="card-tap">Tap to open</p>
+                        </button>
 
-                        <div class="card rsvp-card" id="rsvp-card">
+                        <button type="button" class="card rsvp-card card-trigger" id="rsvp-card" data-modal="rsvp-modal">
                             <div class="rsvp-content">
                                 <span class="kindly-text">Kindly</span>
                                 <span class="rsvp-title">RSVP</span>
                             </div>
-                            <form id="rsvp-form" class="rsvp-card-form">
-                                <input type="text" placeholder="Name" required>
-                                <select required>
-                                    <option value="">Will you attend?</option>
-                                    <option value="yes">Yes, I'll be there!</option>
-                                    <option value="no">Sorry, I can't make it</option>
-                                </select>
-                                <textarea placeholder="Note (optional)"></textarea>
-                                <button type="submit">Submit</button>
-                            </form>
-                        </div>
+                            <p class="card-tap">Tap to open</p>
+                        </button>
 
-                        <div class="card details-card" id="details-card">
-                            <div class="faq-card-content">
-                                <h3 class="faq-card-title">FAQs</h3>
-                                <div class="faq-card-list">
-                                    <div class="faq-card-item">
-                                        <h4>What is the dress code?</h4>
-                                        <p>Come in your festive best and celebrate with us.</p>
-                                    </div>
-                                    <div class="faq-card-item">
-                                        <h4>Is there parking available?</h4>
-                                        <p>Yes, complimentary parking is available at the venue.</p>
-                                    </div>
-                                    <div class="faq-card-item">
-                                        <h4>Will there be food and drinks?</h4>
-                                        <p>Yes, lunch and refreshments will be served at the reception.</p>
-                                    </div>
-                                    <div class="faq-card-item">
-                                        <h4>Who should I contact for questions?</h4>
-                                        <p>0715341857 (Markandu Sivakumaran)<br>0772310115 (Sivakumaran Manchula)</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
+                        <button type="button" class="card details-card card-trigger" id="details-card" data-modal="details-modal">
+                            <h3 class="faq-card-title">FAQ</h3>
+                            <p class="card-tap">Tap to open</p>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -154,6 +110,52 @@
     </div>
 
     <!-- Modal Overlays (Outside invitation-content so they're always accessible) -->
+    <div id="savedate-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-title-gold">Save the Date</h2>
+            <p class="detail-day">Friday</p>
+            <p class="detail-date">January 29th 2027</p>
+            <p class="detail-note">Reception 9.30 AM onwards</p>
+            <button class="modal-back-btn" type="button"><span>←</span> Back</button>
+        </div>
+    </div>
+
+    <div id="venue-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-title-gold">Venue</h2>
+            <p class="venue-time">Reception 9.30 AM onwards</p>
+            <p class="venue-name">Vinrich Lake Resort (Riverbank), Piliyandala</p>
+            <iframe
+                class="card-map"
+                src="https://www.google.com/maps?q=Vinrich%20Lake%20Resort%20Riverbank%20Piliyandala&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Venue map">
+            </iframe>
+            <a href="https://maps.google.com/?q=Vinrich+Lake+Resort+Riverbank+Piliyandala" target="_blank" class="map-link">
+                View on Google Maps
+            </a>
+            <button class="modal-back-btn" type="button"><span>←</span> Back</button>
+        </div>
+    </div>
+
+    <div id="rsvp-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 class="modal-title-gold">Kindly RSVP</h2>
+            <form id="rsvp-form" class="rsvp-card-form">
+                <input type="text" placeholder="Name" required>
+                <select required>
+                    <option value="">Will you attend?</option>
+                    <option value="yes">Yes, I'll be there!</option>
+                    <option value="no">Sorry, I can't make it</option>
+                </select>
+                <textarea placeholder="Note (optional)"></textarea>
+                <button type="submit">Submit</button>
+            </form>
+            <button class="modal-back-btn" type="button"><span>←</span> Back</button>
+        </div>
+    </div>
+
     <div id="location-modal" class="modal hidden">
         <div class="modal-content">
             <h2>Location</h2>
@@ -181,7 +183,7 @@
 
     <div id="details-modal" class="modal hidden">
         <div class="modal-content">
-            <h2 class="faq-modal-title">Frequently Asked Questions</h2>
+            <h2 class="faq-modal-title">FAQ</h2>
             <div class="faq-info">
                 <div class="faq-item">
                     <h3>What is the dress code?</h3>
