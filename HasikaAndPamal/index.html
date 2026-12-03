@@ -48,38 +48,66 @@
                     <!-- Ring image appearing with cards -->
                     <img src="Ring.png" alt="Wedding Ring" class="ring-image">
                     
-                    <!-- Purple Envelope above cards -->
-                    <img src="purple-envelope.png" alt="Envelope" class="purple-envelope">
+                    <!-- Open yellow envelope between the invitation line and the cards -->
+                    <div class="yellow-open-envelope" aria-hidden="true">
+                        <img src="envelope-open.png" alt="" class="yellow-envelope-image">
+                    </div>
 
                     <!-- Flower overlay above the scrollable cards -->
                     <img src="flower3.png" alt="Flower" class="flower-top-left">
-                    <img src="flower1.png" alt="Flower" class="flower-above-card flower1">
-                    <img src="flower2.png" alt="Flower" class="flower-above-card flower2">
                     
                     <!-- Cards Section - Overlay on video -->
                     <div class="cards-container">
-                        <button type="button" class="card savedate-card card-trigger" id="savedate-card" data-modal="savedate-modal">
-                            <p class="save-word">Save the Date</p>
-                            <p class="card-tap">Tap to open</p>
-                        </button>
-
-                        <button type="button" class="card registry-card card-trigger" id="registry-card" data-modal="venue-modal">
-                            <p class="save-word">Venue</p>
-                            <p class="card-tap">Tap to open</p>
-                        </button>
-
-                        <button type="button" class="card rsvp-card card-trigger" id="rsvp-card" data-modal="rsvp-modal">
-                            <div class="rsvp-content">
-                                <span class="kindly-text">Kindly</span>
-                                <span class="rsvp-title">RSVP</span>
+                        <div class="cards-column left-column">
+                            <div class="card photo-card" id="photo-card">
+                                <img src="couple.jpg" alt="Hasika and Pamal" class="card-photo">
                             </div>
-                            <p class="card-tap">Tap to open</p>
-                        </button>
 
-                        <button type="button" class="card details-card card-trigger" id="details-card" data-modal="details-modal">
-                            <h3 class="faq-card-title">FAQ</h3>
-                            <p class="card-tap">Tap to open</p>
-                        </button>
+                            <button type="button" class="card rsvp-card card-trigger" id="rsvp-card" data-modal="rsvp-modal">
+                                <div class="rsvp-content">
+                                    <span class="kindly-text">Kindly</span>
+                                    <span class="rsvp-title">RSVP</span>
+                                </div>
+                            </button>
+
+                            <div class="card parents-card" id="parents-card">
+                                <p class="parents-label">Parents of the Bride</p>
+                                <p class="parents-names">Mr. Dilan Jayasuriya &amp; Mrs. A.P Leela</p>
+                                <p class="together-text">together with</p>
+                                <p class="parents-label">Parents of the Groom</p>
+                                <p class="parents-names">Mr. A. Chandradasa &amp; Mrs. G.D Nilani</p>
+                                <p class="invite-line">Request the honour of your presence at the wedding of their children</p>
+                            </div>
+                        </div>
+
+                        <div class="cards-column right-column">
+                            <div class="card savedate-card yellow-edge" id="savedate-card">
+                                <p class="save-word">Save the Date</p>
+                                <p class="save-day">Friday</p>
+                                <p class="date-ruled">January 29th</p>
+                                <p class="save-year">2027</p>
+                                <p class="save-time">9.30 onwards</p>
+                            </div>
+
+                            <button type="button" class="card registry-card card-trigger" id="registry-card" data-modal="venue-modal">
+                                <div class="rsvp-content">
+                                    <span class="kindly-text">click for the venue</span>
+                                    <span class="rsvp-title">DETAILS</span>
+                                </div>
+                            </button>
+
+                            <div class="faq-flower-anchor">
+                                <button type="button" class="card faq-square-card card-trigger" id="details-card" data-modal="details-modal">
+                                    <span class="faq-link-card">
+                                        <span class="rsvp-content">
+                                            <span class="kindly-text">click for the</span>
+                                            <span class="rsvp-title">FAQ</span>
+                                        </span>
+                                    </span>
+                                </button>
+                                <img src="flower2.png" alt="" class="flower-above-card flower2 faq-corner-flower">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -122,19 +150,20 @@
 
     <div id="venue-modal" class="modal hidden">
         <div class="modal-content">
-            <h2 class="modal-title-gold">Venue</h2>
-            <p class="venue-time">Reception 9.30 AM onwards</p>
+            <h2 class="modal-title-gold">Poruwa ceremony and Reception</h2>
+            <p class="venue-time">Poruwa ceremony at 8.55 AM</p>
             <p class="venue-name">Vinrich Lake Resort (Riverbank), Piliyandala</p>
-            <iframe
-                class="card-map"
-                src="https://www.google.com/maps?q=Vinrich%20Lake%20Resort%20Riverbank%20Piliyandala&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Venue map">
-            </iframe>
+            <img src="resort.jpg" alt="Vinrich Lake Resort" class="venue-photo">
             <a href="https://maps.google.com/?q=Vinrich+Lake+Resort+Riverbank+Piliyandala" target="_blank" class="map-link">
                 View on Google Maps
             </a>
+            <iframe
+            class="card-map"
+            src="https://www.google.com/maps?q=Vinrich%20Lake%20Resort%20Riverbank%20Piliyandala&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Venue map">
+        </iframe>
             <button class="modal-back-btn" type="button"><span>←</span> Back</button>
         </div>
     </div>
