@@ -339,9 +339,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // RSVP Form submission
+    // RSVP Form submission — Hasika and Pamal Google Form
     const rsvpForm = document.getElementById('rsvp-form');
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQWBrsabIW_fhBgqGWlI3Ky5-ub4a96n8B4ttIJol-nPjbGXNnqZ8w7Zze-CAnAyqtkA/exec';
+    const GOOGLE_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdvHMun-jby1vQ8Sl67Oo7y5nsGMW2q4eyjj6t6U9NXtZVp3Q/formResponse';
     
     if (rsvpForm) {
         rsvpForm.addEventListener('submit', function(e) {
@@ -349,31 +349,29 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // Get form data
             const name = this.querySelector('input[type="text"]').value;
-            const phoneInput = this.querySelector('input[type="tel"]');
             const notesInput = this.querySelector('textarea');
-            const phone = phoneInput ? phoneInput.value : '';
             const attending = this.querySelector('select').value;
             const notes = notesInput ? notesInput.value : '';
+            const attendingAnswer = attending === 'yes'
+                ? "Yes, I'll be there"
+                : "No, can't make it";
             
             // Show loading state
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
             submitBtn.textContent = 'Submitting...';
             submitBtn.disabled = true;
+
+            const body = new URLSearchParams();
+            body.set('entry.211620998', name);
+            body.set('entry.852432531', attendingAnswer);
+            body.set('entry.1028025177', notes);
             
-            // Send data to Google Sheets
-            fetch(GOOGLE_SCRIPT_URL, {
+            // Send data to the Hasika and Pamal Google Form
+            fetch(GOOGLE_FORM_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    name: name,
-                    phone: phone,
-                    attending: attending,
-                    notes: notes
-                })
+                body: body
             })
             .then(() => {
                 alert(`Thank you, ${name}! Your RSVP has been received.`);
