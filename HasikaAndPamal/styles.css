@@ -2690,6 +2690,21 @@ body,
     pointer-events: none;
 }
 
+.open-envelope-content .flower-top-right {
+    position: absolute;
+    top: calc(35% - 95px) !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 130px;
+    height: auto;
+    z-index: 40 !important;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeInFlower 1s ease forwards;
+    animation-delay: 3.2s;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
 .open-envelope-content .flower-above-card {
     right: 0 !important;
     z-index: 40 !important;
@@ -2718,6 +2733,21 @@ body,
     height: auto !important;
     z-index: 40 !important;
     pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15)) !important;
+}
+
+.open-envelope-content .faq-flower-anchor .faq-bottom-flower {
+    top: auto !important;
+    bottom: -11px !important;
+    left: -8px !important;
+    right: auto !important;
+    width: 100px !important;
+    height: auto !important;
+    z-index: 40 !important;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeInFlower 1s ease forwards;
+    animation-delay: 3.2s;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15)) !important;
 }
 
