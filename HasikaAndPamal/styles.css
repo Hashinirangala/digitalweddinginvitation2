@@ -2730,10 +2730,40 @@ body,
     top: calc(58% + 70px) !important;
 }
 
+.open-envelope-content .card-flower-anchor,
 .open-envelope-content .faq-flower-anchor {
     position: relative;
     z-index: 25;
     width: 100%;
+}
+
+.open-envelope-content .card-corner-flower {
+    position: absolute;
+    z-index: 40;
+    pointer-events: none;
+    height: auto;
+    opacity: 0;
+    animation: fadeInFlower 1s ease forwards;
+    animation-delay: 3.2s;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.open-envelope-content .jasmine-corner {
+    top: -40px;
+    left: -8px;
+    width: 55px;
+}
+
+.open-envelope-content .parents-corner {
+    top: -18px;
+    right: -6px;
+    width: 96px;
+}
+
+.open-envelope-content .venue-corner {
+    top: -14px;
+    right: -8px;
+    width: 84px;
 }
 
 .open-envelope-content .faq-flower-anchor .faq-corner-flower {
