@@ -2658,19 +2658,29 @@ body,
 
 /* Open-envelope cards in two columns */
 .open-envelope-content .cards-container {
+    z-index: 15 !important;
+    max-height: 64% !important;
+    overflow: visible !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.open-envelope-content .cards-grid {
     display: grid !important;
+    width: 100%;
+    box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     align-items: start !important;
     gap: 10px !important;
     padding: 16px 10px calc(20px + env(safe-area-inset-bottom)) !important;
-    z-index: 15 !important;
-    max-height: 64% !important;
+    max-height: inherit;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     background: transparent !important;
 }
 
 .open-envelope-content .cards-container .cards-column {
+    position: relative;
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -2683,22 +2693,23 @@ body,
     margin: 0 !important;
 }
 
-.open-envelope-content .flower-top-left {
-    top: calc(36% - 95px) !important;
-    left: 0 !important;
-    z-index: 40 !important;
-    pointer-events: none;
-}
-
+.open-envelope-content .flower-top-left,
 .open-envelope-content .flower-top-right {
-    position: absolute;
-    top: calc(35% - 95px) !important;
-    right: 0 !important;
-    left: auto !important;
+    top: -105px !important;
     width: 130px;
     height: auto;
     z-index: 40 !important;
     pointer-events: none;
+}
+
+.open-envelope-content .flower-top-left {
+    left: 0 !important;
+}
+
+.open-envelope-content .flower-top-right {
+    position: absolute;
+    right: 0 !important;
+    left: auto !important;
     opacity: 0;
     animation: fadeInFlower 1s ease forwards;
     animation-delay: 3.2s;
@@ -2854,8 +2865,11 @@ body,
 /* Extra compact layout for older small phones such as iPhone SE */
 @media (max-width: 380px), (max-height: 620px) {
     .open-envelope-content .cards-container {
-        gap: 8px !important;
         max-height: 64% !important;
+    }
+
+    .open-envelope-content .cards-grid {
+        gap: 8px !important;
         padding: 10px 8px calc(14px + env(safe-area-inset-bottom)) !important;
     }
 
@@ -3015,6 +3029,12 @@ body,
     animation: fadeInPinkEnvelope 1s ease forwards;
     animation-delay: 2.9s;
     filter: drop-shadow(0 8px 10px rgba(120, 86, 18, 0.18));
+}
+
+@media (max-width: 380px), (max-height: 600px) {
+    .open-envelope-content .yellow-open-envelope {
+        bottom: calc(72% - 210px) !important;
+    }
 }
 
 @keyframes fadeInPinkEnvelope {
